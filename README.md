@@ -29,7 +29,7 @@ A multilingual voice-to-text, AI translation, and text-to-speech system designed
 - Speakers or headphones
 - Internet connection (for initial setup and online features)
 - 16GB+ microSD card
-- Optional: Pushbuttons and PIR motion sensor for hardware controls
+- Pushbuttons and PIR motion sensor for hardware controls
 
 ## Quick Start Guide
 
@@ -37,7 +37,7 @@ If you just want to get started quickly, run:
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/speechify.git
+git clone https://github.com/anseloyy/speechify.git
 cd speechify
 
 # Make the start script executable
@@ -55,7 +55,7 @@ The application will be available at `https://localhost:5000` (note the HTTPS wh
 
 1. **Clone this repository** to your Raspberry Pi:
    ```bash
-   git clone https://github.com/yourusername/speechify.git
+   git clone https://github.com/anseloyy/speechify.git
    cd speechify
    ```
 
