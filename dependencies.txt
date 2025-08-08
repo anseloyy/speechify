@@ -1,0 +1,22 @@
+flask==2.3.3
+flask-sqlalchemy==3.1.1
+gunicorn==23.0.0
+psutil==5.9.5
+requests==2.31.0
+python-dotenv==1.0.0
+email-validator==2.0.0
+pyaudio==0.2.13
+pyttsx3==2.90
+numpy==1.24.3
+psycopg2-binary==2.9.7
+# For offline speech recognition (installed separately via setup.sh)
+# openai-whisper
+ffmpeg-python==0.2.0
+SpeechRecognition==3.10.0
+# For testing microphone
+sounddevice==0.4.6
+# For offline AI assistant (installed separately via setup.sh)
+# llama-cpp-python==0.2.25
+# For Raspberry Pi hardware integration
+gpiozero==1.6.2
+pigpio==1.78

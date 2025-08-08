@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raspberry Pi Diagnostic Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        h1 {
+            margin: 0;
+            color: #2c3e50;
+        }
+        
+        .back-link {
+            text-decoration: none;
+            color: #3498db;
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+        }
+        
+        .back-link svg {
+            margin-right: 5px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .button {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        
+        .button:hover {
+            background-color: #2980b9;
+        }
+        
+        .button:disabled {
+            background-color: #95a5a6;
+            cursor: not-allowed;
+        }
+        
+        .button.download {
+            background-color: #27ae60;
+        }
+        
+        .button.download:hover {
+            background-color: #219955;
+        }
+        
+        .status-bar {
+            margin-top: 20px;
+            margin-bottom: 10px;
+            height: 30px;
+            position: relative;
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background-color: #eee;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        
+        .progress-bar-inner {
+            height: 100%;
+            background-color: #3498db;
+            width: 0%;
+            transition: width 0.3s;
+        }
+        
+        .status-message {
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+        
+        .section {
+            margin-bottom: 15px;
+            border-left: 4px solid #3498db;
+            padding-left: 15px;
+        }
+        
+        .section h3 {
+            margin-top: 0;
+            margin-bottom: 5px;
+            color: #2c3e50;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .section-content {
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            padding: 10px;
+            font-family: monospace;
+            font-size: 14px;
+            white-space: pre-wrap;
+            margin-top: 5px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .status-ok {
+            background-color: #e6f7ee;
+            color: #27ae60;
+        }
+        
+        .status-warning {
+            background-color: #fef5e7;
+            color: #f39c12;
+        }
+        
+        .status-error {
+            background-color: #fdedec;
+            color: #e74c3c;
+        }
+        
+        .status-unknown {
+            background-color: #f4f6f7;
+            color: #95a5a6;
+        }
+        
+        .details-toggle {
+            background: none;
+            border: none;
+            color: #3498db;
+            cursor: pointer;
+            font-size: 14px;
+            padding: 0;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .summary-panel {
+            display: flex;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .summary-card {
+            flex: 1;
+            padding: 15px;
+            border-radius: 8px;
+            margin-right: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .summary-card:last-child {
+            margin-right: 0;
+        }
+        
+        .summary-card.ok {
+            background-color: #27ae60;
+        }
+        
+        .summary-card.warning {
+            background-color: #f39c12;
+        }
+        
+        .summary-card.error {
+            background-color: #e74c3c;
+        }
+        
+        .summary-card.unknown {
+            background-color: #95a5a6;
+        }
+        
+        .summary-number {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .summary-label {
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+        
+        .recommendation {
+            background-color: #eaf2f8;
+            border-radius: 4px;
+            padding: 10px;
+            margin-top: 5px;
+            font-size: 14px;
+            color: #2c3e50;
+        }
+        
+        #results {
+            display: none;
+        }
+        
+        .spinner {
+            border: 3px solid rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            border-top: 3px solid #3498db;
+            width: 16px;
+            height: 16px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 10px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @media (max-width: 768px) {
+            .summary-panel {
+                flex-direction: column;
+            }
+            
+            .summary-card {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Raspberry Pi Diagnostic Tool</h1>
+            <a href="/" class="back-link">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Back to Speechify
+            </a>
+        </header>
+        
+        <div class="card">
+            <h2>System Performance Check</h2>
+            <p>
+                This diagnostic tool helps identify potential issues with your Raspberry Pi
+                configuration that might affect Speechify's performance. It checks hardware,
+                software, and connectivity requirements.
+            </p>
+            
+            <div id="run-controls">
+                <button id="run-diagnostic" class="button">Run Full Diagnostic</button>
+                <p class="status-message">Click the button above to start the diagnostic process.</p>
+            </div>
+            
+            <div id="progress-container" class="hidden">
+                <div class="status-bar">
+                    <div class="progress-bar">
+                        <div id="progress-bar-inner" class="progress-bar-inner"></div>
+                    </div>
+                </div>
+                <p id="status-message" class="status-message">
+                    <span class="spinner"></span>
+                    <span id="current-operation">Initializing...</span>
+                </p>
+            </div>
+        </div>
+        
+        <div id="results" class="card">
+            <h2>Diagnostic Results</h2>
+            
+            <div id="summary-container" class="hidden">
+                <div class="summary-panel">
+                    <div id="ok-card" class="summary-card ok">
+                        <div id="ok-count" class="summary-number">0</div>
+                        <div class="summary-label">OK</div>
+                    </div>
+                    <div id="warning-card" class="summary-card warning">
+                        <div id="warning-count" class="summary-number">0</div>
+                        <div class="summary-label">Warnings</div>
+                    </div>
+                    <div id="error-card" class="summary-card error">
+                        <div id="error-count" class="summary-number">0</div>
+                        <div class="summary-label">Errors</div>
+                    </div>
+                    <div id="unknown-card" class="summary-card unknown">
+                        <div id="unknown-count" class="summary-number">0</div>
+                        <div class="summary-label">Unknown</div>
+                    </div>
+                </div>
+                
+                <div id="overall-message" class="recommendation"></div>
+                
+                <div style="margin-top: 15px; text-align: right;">
+                    <button id="download-results" class="button download">Download Full Report</button>
+                </div>
+            </div>
+            
+            <div id="sections-container">
+                <!-- Sections will be added here dynamically -->
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const runDiagnosticBtn = document.getElementById('run-diagnostic');
+            const downloadResultsBtn = document.getElementById('download-results');
+            const runControls = document.getElementById('run-controls');
+            const progressContainer = document.getElementById('progress-container');
+            const progressBarInner = document.getElementById('progress-bar-inner');
+            const statusMessage = document.getElementById('status-message');
+            const currentOperation = document.getElementById('current-operation');
+            const resultsContainer = document.getElementById('results');
+            const sectionsContainer = document.getElementById('sections-container');
+            const summaryContainer = document.getElementById('summary-container');
+            const overallMessage = document.getElementById('overall-message');
+            
+            // Status count elements
+            const okCount = document.getElementById('ok-count');
+            const warningCount = document.getElementById('warning-count');
+            const errorCount = document.getElementById('error-count');
+            const unknownCount = document.getElementById('unknown-count');
+            
+            // Section order and colors
+            const sectionOrder = [
+                'system_info',
+                'memory',
+                'storage',
+                'cpu',
+                'temperature',
+                'network',
+                'audio',
+                'gpio',
+                'docker',
+                'python',
+                'dependencies'
+            ];
+            
+            // Section friendly names
+            const sectionNames = {
+                'system_info': 'System Information',
+                'memory': 'Memory Status',
+                'storage': 'Storage Status',
+                'cpu': 'CPU Information',
+                'temperature': 'Temperature',
+                'network': 'Network Connectivity',
+                'audio': 'Audio Devices',
+                'gpio': 'GPIO Configuration',
+                'docker': 'Docker Status',
+                'python': 'Python Configuration',
+                'dependencies': 'Dependencies'
+            };
+            
+            // Track completed sections
+            let completedSections = 0;
+            const totalSections = sectionOrder.length;
+            
+            // Initialize sectionsData object
+            let sectionsData = {};
+            
+            // Run diagnostic button click handler
+            runDiagnosticBtn.addEventListener('click', function() {
+                // Reset UI
+                sectionsContainer.innerHTML = '';
+                completedSections = 0;
+                sectionsData = {};
+                progressBarInner.style.width = '0%';
+                
+                // Show progress and hide run controls
+                runControls.classList.add('hidden');
+                progressContainer.classList.remove('hidden');
+                resultsContainer.style.display = 'block';
+                summaryContainer.classList.add('hidden');
+                
+                // Create and connect to EventSource
+                const eventSource = new EventSource('/run_diagnostic');
+                
+                // Handle start event
+                eventSource.addEventListener('start', function(e) {
+                    currentOperation.textContent = e.data;
+                });
+                
+                // Handle progress event
+                eventSource.addEventListener('progress', function(e) {
+                    currentOperation.textContent = e.data;
+                });
+                
+                // Handle section result event
+                eventSource.addEventListener('result', function(e) {
+                    const resultData = JSON.parse(e.data);
+                    
+                    // Store section data
+                    sectionsData[resultData.section] = resultData.data;
+                    
+                    // Create section element
+                    createSectionElement(resultData.section, resultData.data);
+                    
+                    // Update progress
+                    completedSections++;
+                    const progress = (completedSections / totalSections) * 100;
+                    progressBarInner.style.width = progress + '%';
+                });
+                
+                // Handle completion event
+                eventSource.addEventListener('complete', function(e) {
+                    const summaryData = JSON.parse(e.data).summary;
+                    
+                    // Update status counts
+                    okCount.textContent = summaryData.status_counts.OK || 0;
+                    warningCount.textContent = summaryData.status_counts.WARNING || 0;
+                    errorCount.textContent = summaryData.status_counts.ERROR || 0;
+                    unknownCount.textContent = summaryData.status_counts.UNKNOWN || 0;
+                    
+                    // Set overall message
+                    overallMessage.textContent = summaryData.overall_message;
+                    
+                    // Show summary
+                    summaryContainer.classList.remove('hidden');
+                    
+                    // Update UI
+                    progressContainer.classList.add('hidden');
+                    runControls.classList.remove('hidden');
+                    
+                    // Close the connection
+                    eventSource.close();
+                });
+                
+                // Handle error
+                eventSource.addEventListener('error', function() {
+                    currentOperation.textContent = 'Error connecting to server. Please try again.';
+                    
+                    // Update UI
+                    progressContainer.classList.add('hidden');
+                    runControls.classList.remove('hidden');
+                    
+                    // Close the connection
+                    eventSource.close();
+                });
+            });
+            
+            // Download results button click handler
+            downloadResultsBtn.addEventListener('click', function() {
+                window.location.href = '/download_diagnostic';
+            });
+            
+            // Function to create a section element
+            function createSectionElement(sectionId, sectionData) {
+                // Create section container
+                const section = document.createElement('div');
+                section.className = 'section';
+                section.id = 'section-' + sectionId;
+                
+                // Create section header
+                const header = document.createElement('h3');
+                header.textContent = sectionNames[sectionId] || sectionId;
+                
+                // Create status badge
+                if (sectionData.status) {
+                    const statusBadge = document.createElement('span');
+                    statusBadge.className = 'status-badge status-' + sectionData.status.toLowerCase();
+                    statusBadge.textContent = sectionData.status;
+                    header.appendChild(statusBadge);
+                }
+                
+                section.appendChild(header);
+                
+                // Create recommendation if available
+                if (sectionData.recommendation) {
+                    const recommendation = document.createElement('div');
+                    recommendation.className = 'recommendation';
+                    recommendation.textContent = sectionData.recommendation;
+                    section.appendChild(recommendation);
+                }
+                
+                // Create details toggle button
+                const detailsToggle = document.createElement('button');
+                detailsToggle.className = 'details-toggle';
+                detailsToggle.textContent = 'Show Details';
+                detailsToggle.setAttribute('data-section', sectionId);
+                
+                // Create content container (initially hidden)
+                const content = document.createElement('div');
+                content.className = 'section-content hidden';
+                content.id = 'content-' + sectionId;
+                
+                // Format the section data
+                content.textContent = JSON.stringify(sectionData, null, 2);
+                
+                // Add toggle functionality
+                detailsToggle.addEventListener('click', function() {
+                    const sectionId = this.getAttribute('data-section');
+                    const contentElement = document.getElementById('content-' + sectionId);
+                    
+                    if (contentElement.classList.contains('hidden')) {
+                        contentElement.classList.remove('hidden');
+                        this.textContent = 'Hide Details';
+                    } else {
+                        contentElement.classList.add('hidden');
+                        this.textContent = 'Show Details';
+                    }
+                });
+                
+                section.appendChild(detailsToggle);
+                section.appendChild(content);
+                
+                // Insert the section in the correct order
+                const index = sectionOrder.indexOf(sectionId);
+                
+                if (index !== -1) {
+                    // Find the correct position to insert
+                    let insertBefore = null;
+                    
+                    for (let i = index + 1; i < sectionOrder.length; i++) {
+                        const nextSection = document.getElementById('section-' + sectionOrder[i]);
+                        if (nextSection) {
+                            insertBefore = nextSection;
+                            break;
+                        }
+                    }
+                    
+                    if (insertBefore) {
+                        sectionsContainer.insertBefore(section, insertBefore);
+                    } else {
+                        sectionsContainer.appendChild(section);
+                    }
+                } else {
+                    // If not in order list, just append at the end
+                    sectionsContainer.appendChild(section);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

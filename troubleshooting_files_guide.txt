@@ -1,0 +1,214 @@
+=====================================================
+SPEECHIFY TROUBLESHOOTING FILES GUIDE
+=====================================================
+
+This guide lists the specific files to check when troubleshooting various components
+of the Speechify application. Use this as a reference when diagnosing issues.
+
+=====================================================
+GPIO / HARDWARE CONTROLS
+=====================================================
+
+If you experience issues with hardware buttons, motion sensors or any GPIO-related functionality:
+
+PRIMARY FILES:
+- services/hardware_control.py     (Main hardware control implementation)
+- app.py                           (Check the /hardware_action endpoint)
+- static/js/app.js                 (For hardware action event handling on frontend)
+
+CONFIGURATION FILES:
+- config.py                        (Check for GPIO pin configurations)
+- start.sh                         (Check for GPIO permission setup)
+
+COMMON ISSUES:
+1. GPIO pin misconfiguration
+2. Missing permissions for /dev/gpiomem
+3. User not added to 'gpio' group
+4. Missing Python packages: RPi.GPIO, gpiozero
+
+DIAGNOSTIC TOOLS:
+- pi_diagnostic.py                 (Check the check_gpio() function)
+
+=====================================================
+VOICE RECOGNITION / SPEECH-TO-TEXT
+=====================================================
+
+If you experience issues with microphone access or speech recognition:
+
+PRIMARY FILES:
+- services/speech_service.py       (Main speech recognition implementation)
+- app.py                           (Check the /stt endpoint)
+- static/js/app.js                 (Frontend speech recognition implementation)
+
+CONFIGURATION FILES:
+- config.py                        (Check for language settings)
+- dependencies.txt                 (Ensure google-cloud-speech is listed)
+
+COMMON ISSUES:
+1. Microphone permissions in browser
+2. Not using HTTPS (SSL certificates)
+3. Audio format mismatch
+4. Missing API keys for Google Speech
+5. Network connectivity issues
+6. Missing Python packages: google-cloud-speech, whisper
+
+DIAGNOSTIC TOOLS:
+- pi_diagnostic.py                 (Check the check_audio() function)
+- utils/network_status.py          (Network connectivity checking)
+
+=====================================================
+TEXT-TO-SPEECH (TTS)
+=====================================================
+
+If you experience issues with voice output or announcements:
+
+PRIMARY FILES:
+- services/text_to_speech.py       (Main TTS implementation)
+- app.py                           (Check the /tts and /announce endpoints)
+- static/js/app.js                 (Frontend audio playback implementation)
+
+CONFIGURATION FILES:
+- config.py                        (Check for TTS settings, voice configs)
+- dependencies.txt                 (Ensure text-to-speech packages are listed)
+
+COMMON ISSUES:
+1. Browser autoplay policy restrictions
+2. Audio output device not configured
+3. Missing API keys for Google TTS
+4. Missing Python packages: google-cloud-texttospeech, pyttsx3
+5. Audio format not supported
+
+DIAGNOSTIC TOOLS:
+- pi_diagnostic.py                 (Check the check_audio() function)
+
+=====================================================
+TRANSLATION
+=====================================================
+
+If you experience issues with text translation:
+
+PRIMARY FILES:
+- services/translation_service.py  (Main translation implementation)
+- app.py                           (Check the /translate endpoint)
+- static/js/app.js                 (Frontend translation handling)
+
+CONFIGURATION FILES:
+- config.py                        (Check SUPPORTED_LANGUAGES configuration)
+- dependencies.txt                 (Ensure translation packages are listed)
+- libretranslate.service           (LibreTranslate service configuration)
+
+COMMON ISSUES:
+1. LibreTranslate Docker container not running
+2. Docker permissions issues
+3. Port conflicts (default 5555)
+4. Network connectivity issues
+5. Missing API keys for cloud translation
+6. Missing Python packages: google-cloud-translate
+
+DIAGNOSTIC TOOLS:
+- pi_diagnostic.py                 (Check the check_docker() function)
+- utils/network_status.py          (Network connectivity checking)
+
+=====================================================
+UI INTERACTIVE / FRONTEND
+=====================================================
+
+If you experience issues with the user interface or interactions:
+
+PRIMARY FILES:
+- templates/index.html             (Main application HTML)
+- templates/diagnostic.html        (Diagnostic tool HTML)
+- static/css/styles.css            (CSS styling)
+- static/js/app.js                 (Main JavaScript functionality)
+- static/js/recorder.js            (Audio recording JavaScript)
+- static/js/service-worker.js      (Service worker for offline functionality)
+
+COMMON ISSUES:
+1. JavaScript errors in browser console
+2. CORS issues with API requests
+3. Responsive design breaking on certain devices
+4. Dark mode toggle issues
+5. Audio unlocking not working
+
+DIAGNOSTIC TOOLS:
+- Browser Developer Tools (F12) → Console tab
+- Browser Developer Tools (F12) → Network tab
+
+=====================================================
+AI ASSISTANT
+=====================================================
+
+If you experience issues with the AI assistant mode:
+
+PRIMARY FILES:
+- services/ai_assistant.py         (Main AI assistant implementation)
+- app.py                           (Check the /ai_assistant endpoint)
+- static/js/app.js                 (Frontend AI assistant mode handling)
+
+CONFIGURATION FILES:
+- config.py                        (Check AI model path settings)
+
+COMMON ISSUES:
+1. GGUF model file missing or corrupted
+2. Insufficient RAM for model loading
+3. Missing Python packages: llama-cpp-python
+4. Access permissions to model files
+
+DIAGNOSTIC TOOLS:
+- pi_diagnostic.py                 (Check the check_memory() function)
+- pi_diagnostic.py                 (Check the check_dependencies() function)
+
+=====================================================
+SYSTEM RESOURCES / PERFORMANCE
+=====================================================
+
+If you experience performance issues, crashes, or resource limitations:
+
+PRIMARY FILES:
+- services/system_monitor.py       (System resource monitoring)
+- app.py                           (Check the /system_status endpoint)
+- pi_diagnostic.py                 (Full system diagnostics)
+
+CONFIGURATION FILES:
+- start.sh                         (Check for performance-related settings)
+
+COMMON ISSUES:
+1. Insufficient RAM
+2. High CPU temperatures
+3. Slow SD card read/write speeds
+4. Swapping too much
+5. Power supply issues causing throttling
+
+DIAGNOSTIC TOOLS:
+- pi_diagnostic.py                 (Comprehensive system checks)
+
+=====================================================
+COMMON ERRORS AFFECTING MULTIPLE COMPONENTS
+=====================================================
+
+STARTUP / INITIALIZATION ISSUES:
+- main.py                         (Application entry point)
+- app.py                          (Flask app initialization)
+- start.sh                        (Startup script)
+- setup.sh                        (Initial setup script)
+
+ENVIRONMENT / CONFIGURATION ISSUES:
+- .env                            (For environment variables)
+- config.py                       (Application configuration)
+- libretranslate.service          (LibreTranslate systemd service)
+- speechify.service               (Speechify systemd service)
+- dependencies.txt                (Required Python packages)
+
+PERMISSION ISSUES:
+- All service files under /services
+- Files created by the application
+- Log files
+
+CERTIFICATE ISSUES (FOR HTTPS):
+- cert.pem                        (SSL certificate)
+- key.pem                         (SSL private key)
+- start.sh                        (Certificate generation)
+
+=====================================================
+END OF GUIDE
+=====================================================

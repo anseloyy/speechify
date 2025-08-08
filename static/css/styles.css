@@ -1,0 +1,306 @@
+/* Speechify - Main Stylesheet */
+
+/* Global Styles */
+:root {
+    --primary-color: #4285f4;
+    --secondary-color: #34a853;
+    --accent-color: #fbbc05;
+    --dark-color: #2d323e;
+    --light-color: #f5f6fa;
+    --danger-color: #ea4335;
+    --success-color: #34a853;
+    --warning-color: #fbbc05;
+    --border-radius: 8px;
+    --transition-speed: 0.3s;
+    --header-height: 90px;
+    
+    /* Light Mode Colors (default) */
+    --bg-color: #f5f6fa;
+    --text-color: #2d323e;
+    --input-bg: #ffffff;
+    --input-border: #ddd;
+    --card-bg: #ffffff;
+    --status-bg: #f0f0f0;
+}
+
+/* Dark Mode Colors */
+.dark-mode {
+    --bg-color: #1a1a1a;
+    --text-color: #f0f0f0;
+    --input-bg: #2a2a2a;
+    --input-border: #3a3a3a;
+    --card-bg: #2d2d2d;
+    --status-bg: #383838;
+}
+
+html, body {
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    flex-shrink: 0;
+}
+
+.header h1 {
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    font-size: 2rem;
+}
+
+.header .lead {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+/* Main content area */
+main {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Form Controls */
+.form-select, .form-control {
+    border-radius: var(--border-radius);
+    border: 1px solid var(--input-border);
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    padding: 8px 12px;
+    transition: all var(--transition-speed);
+}
+
+.form-select:focus, .form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(66, 133, 244, 0.25);
+}
+
+textarea.form-control {
+    resize: none;
+}
+
+label {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    display: block;
+}
+
+/* Recording Button */
+.btn-record {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 1.25rem;
+    transition: all var(--transition-speed);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin: 0 auto;
+}
+
+.btn-record:hover {
+    transform: scale(1.05);
+    background-color: #3b78e7;
+}
+
+.btn-record.recording {
+    background-color: var(--danger-color);
+    animation: pulse 1.5s infinite;
+}
+
+#recordingStatus {
+    text-align: center;
+    font-weight: 500;
+}
+
+/* Mode Buttons */
+.btn-group .btn {
+    border-radius: var(--border-radius);
+    transition: all var(--transition-speed);
+    padding: 0.4rem 0.8rem;
+    font-weight: 500;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: #3b78e7;
+    border-color: #3b78e7;
+}
+
+.btn-secondary {
+    background-color: #808080;
+    border-color: #808080;
+}
+
+.btn-secondary:hover {
+    background-color: #707070;
+    border-color: #707070;
+}
+
+/* System Status */
+.system-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.4rem 0.8rem;
+    background-color: var(--status-bg);
+    border-radius: var(--border-radius);
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+#networkStatus, #systemStatus {
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+}
+
+#networkStatus.online {
+    background-color: var(--success-color);
+    color: white;
+}
+
+#networkStatus.offline {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+.system-status .btn-info {
+    background-color: #17a2b8;
+    color: white;
+    border: none;
+    padding: 0.2rem 0.4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    transition: all var(--transition-speed);
+}
+
+.system-status .btn-info:hover {
+    background-color: #138496;
+    transform: translateY(-1px);
+}
+
+.dark-mode .system-status .btn-info {
+    background-color: #138496;
+}
+
+.dark-mode .system-status .btn-info:hover {
+    background-color: #0f6674;
+}
+
+/* Animations */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(234, 67, 53, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(234, 67, 53, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(234, 67, 53, 0);
+    }
+}
+
+/* Responsive Adjustments */
+@media (min-width: 992px) {
+    .header h1 {
+        font-size: 2.2rem;
+    }
+    
+    .header .lead {
+        font-size: 1.1rem;
+    }
+    
+    .btn-record {
+        width: 70px;
+        height: 70px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        padding: 0.75rem 0;
+    }
+    
+    .header h1 {
+        font-size: 1.75rem;
+    }
+    
+    .header .lead {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .system-status {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.3rem;
+        padding: 0.3rem 0.6rem;
+    }
+    
+    .form-group {
+        margin-bottom: 0.5rem;
+    }
+    
+    label {
+        font-size: 0.9rem;
+        margin-bottom: 0.15rem;
+    }
+    
+    .btn-record {
+        width: 50px;
+        height: 50px;
+        font-size: 1rem;
+    }
+}
+
+/* Landscape orientation on small devices */
+@media (max-height: 500px) {
+    .header {
+        padding: 0.5rem 0;
+    }
+    
+    .header h1 {
+        font-size: 1.5rem;
+        margin-bottom: 0;
+    }
+    
+    .header .lead {
+        font-size: 0.8rem;
+    }
+    
+    .btn-record {
+        width: 40px;
+        height: 40px;
+        font-size: 0.9rem;
+    }
+    
+    #recordingStatus {
+        font-size: 0.8rem;
+        margin-top: 0.25rem;
+    }
+    
+    .g-2 {
+        --bs-gutter-y: 0.25rem;
+    }
+}

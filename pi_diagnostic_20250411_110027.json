@@ -1,0 +1,171 @@
+{
+  "timestamp": "2025-04-11 11:00:22",
+  "system_info": {
+    "os": "Debian GNU/Linux 12 (bookworm)",
+    "kernel": "6.12.22-v8-16k+",
+    "hostname": "speechify",
+    "uptime": "0d 0h 9m 5s",
+    "model": "Raspberry Pi 5 Model B Rev 1.0"
+  },
+  "memory": {
+    "total_mb": 8062,
+    "used_mb": 2356,
+    "free_mb": 5706,
+    "available_mb": 6784,
+    "usage_percent": 29.2,
+    "swap_total_mb": 511,
+    "swap_used_mb": 0,
+    "swap_free_mb": 511,
+    "swap_usage_percent": 0.0,
+    "status": "OK",
+    "recommendation": "RAM is sufficient"
+  },
+  "storage": {
+    "filesystem": "/dev/mmcblk0p2",
+    "size": "117G",
+    "used": "21G",
+    "available": "90G",
+    "usage_percent": "19",
+    "mount_point": "/",
+    "available_gb": 90.0,
+    "status": "OK",
+    "recommendation": "Storage space is sufficient"
+  },
+  "cpu": {
+    "model": "Raspberry Pi 5 Model B Rev 1.0",
+    "cores": "4",
+    "current_freq_mhz": 1600,
+    "min_freq_mhz": 1500,
+    "max_freq_mhz": 2400,
+    "governor": "ondemand",
+    "load_1min": 1.99951171875,
+    "load_5min": 1.068359375,
+    "load_15min": 0.5087890625,
+    "throttled": {
+      "raw_value": "0x0",
+      "under_voltage_now": false,
+      "freq_capped_now": false,
+      "throttled_now": false,
+      "under_voltage_occurred": false,
+      "freq_capped_occurred": false,
+      "throttled_occurred": false
+    },
+    "status": "OK",
+    "recommendation": "CPU is running optimally"
+  },
+  "temperature": {
+    "cpu_temp_c": 48.3,
+    "status": "OK",
+    "recommendation": "CPU temperature is within normal range"
+  },
+  "network": {
+    "interfaces": [
+      {
+        "name": "wlan0",
+        "type": "wireless",
+        "address": "192.168.254.136/24"
+      },
+      {
+        "name": "br-a82542651973",
+        "type": "wired",
+        "address": "172.18.0.1/16"
+      },
+      {
+        "name": "docker0",
+        "type": "wired",
+        "address": "172.17.0.1/16"
+      }
+    ],
+    "dns_working": true,
+    "internet_checks": [
+      {
+        "domain": "google.com",
+        "reachable": true,
+        "latency_ms": "18.2"
+      },
+      {
+        "domain": "cloudflare.com",
+        "reachable": true,
+        "latency_ms": "15.9"
+      },
+      {
+        "domain": "example.com",
+        "reachable": true,
+        "latency_ms": "182"
+      }
+    ],
+    "internet_working": true,
+    "libretranslate_accessible": false,
+    "status": "WARNING",
+    "recommendation": "LibreTranslate API not accessible. Check Docker container."
+  },
+  "audio": {
+    "playback_devices": "**** List of PLAYBACK Hardware Devices ****\ncard 1: vc4hdmi0 [vc4-hdmi-0], device 0: MAI PCM i2s-hifi-0 [MAI PCM i2s-hifi-0]\n  Subdevices: 1/1\n  Subdevice #0: subdevice #0\ncard 2: vc4hdmi1 [vc4-hdmi-1], device 0: MAI PCM i2s-hifi-0 [MAI PCM i2s-hifi-0]\n  Subdevices: 1/1\n  Subdevice #0: subdevice #0\ncard 3: Device [USB Audio Device], device 0: USB Audio [USB Audio]\n  Subdevices: 1/1\n  Subdevice #0: subdevice #0",
+    "recording_devices": "**** List of CAPTURE Hardware Devices ****\ncard 0: Microphone [USB Condenser Microphone], device 0: USB Audio [USB Audio]\n  Subdevices: 1/1\n  Subdevice #0: subdevice #0\ncard 3: Device [USB Audio Device], device 0: USB Audio [USB Audio]\n  Subdevices: 1/1\n  Subdevice #0: subdevice #0",
+    "has_playback_device": true,
+    "has_recording_device": true,
+    "pulseaudio_running": false,
+    "user_in_audio_group": true,
+    "status": "OK",
+    "recommendation": "Audio devices are properly configured"
+  },
+  "gpio": {
+    "gpiomem_exists": true,
+    "gpiomem_permissions": "lrwxrwxrwx 1 root root 8 Apr 11 02:29 /dev/gpiomem -> gpiomem0",
+    "gpiomem_accessible": false,
+    "user_in_gpio_group": true,
+    "gpiozero_installed": true,
+    "rpigpio_installed": true,
+    "status": "WARNING",
+    "recommendation": "GPIO memory interface not accessible. Run: sudo chmod 666 /dev/gpiomem"
+  },
+  "docker": {
+    "installed": true,
+    "version": "Docker version 20.10.24+dfsg1, build 297e128",
+    "service_running": true,
+    "user_in_docker_group": true,
+    "libretranslate_running": false,
+    "status": "WARNING",
+    "recommendation": "LibreTranslate container not running. Run: docker run -d -p 5555:5000 libretranslate/libretranslate"
+  },
+  "python": {
+    "version": "Python 3.11.2",
+    "version_sufficient": true,
+    "venv_exists": true,
+    "pip_installed": true,
+    "pip_version": "pip 25.0.1 from /home/anseloy/speechify/venv/lib/python3.11/site-packages/pip (python 3.11)",
+    "status": "OK",
+    "recommendation": "Python is properly configured"
+  },
+  "dependencies": {
+    "required": {
+      "flask": true,
+      "gunicorn": true,
+      "flask-sqlalchemy": true,
+      "psycopg2-binary": false,
+      "requests": true
+    },
+    "all_required_installed": false,
+    "optional": {
+      "google-cloud-speech": false,
+      "google-cloud-translate": false,
+      "pyttsx3": true,
+      "sounddevice": true,
+      "llama-cpp-python": false
+    },
+    "dependencies_file_exists": true,
+    "status": "WARNING",
+    "recommendation": "Missing required dependencies: psycopg2-binary. Run: pip install -r dependencies.txt"
+  },
+  "summary": {
+    "status_counts": {
+      "OK": 6,
+      "WARNING": 4,
+      "ERROR": 0,
+      "UNKNOWN": 0
+    },
+    "total_checks": 10,
+    "overall_status": "WARNING",
+    "overall_message": "System has some warnings that should be addressed"
+  }
+}

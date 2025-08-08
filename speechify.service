@@ -1,0 +1,17 @@
+[Unit]
+Description=Speechify Multilingual Voice Translation System
+After=network.target libretranslate.service
+Wants=libretranslate.service
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/speechify
+ExecStart=/home/pi/speechify/venv/bin/gunicorn --bind 0.0.0.0:5000 --workers 2 main:app
+Restart=always
+RestartSec=5
+Environment=LANG=en_US.UTF-8
+Environment=LC_ALL=en_US.UTF-8
+Environment=LC_LANG=en_US.UTF-8
+
+[Install]
+WantedBy=multi-user.target

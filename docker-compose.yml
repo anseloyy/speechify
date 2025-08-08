@@ -1,0 +1,16 @@
+version: '3'
+services:
+  libretranslate:
+    image: libretranslate/libretranslate
+    restart: always
+    ports:
+      - "5555:5000"
+    environment:
+      LT_THREADS: 4
+      LT_LOAD_ONLY: en,tl,ko
+    volumes:
+      - libretranslate-data:/app/libretranslate/data
+    command: --host 0.0.0.0 --char-limit 5000 --req-limit 100
+
+volumes:
+  libretranslate-data:
