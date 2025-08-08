@@ -6,7 +6,7 @@ Due to cost constraints, the kiosk uses **physical push buttons** connected via 
 
 # Speechify - Multilingual Voice Translation System
 
-A multilingual voice-to-text, AI translation, and text-to-speech system designed for offline use on Raspberry Pi, with support for English, Filipino (Tagalog), and Korean languages.
+A multilingual voice-to-text, AI translation, and text-to-speech system designed for both online and offline use on Raspberry Pi, with support for English, Filipino (Tagalog), and Korean languages.
 
 ## Features
 
